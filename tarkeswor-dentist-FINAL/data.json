@@ -1,0 +1,27 @@
+{
+  "settings": {
+    "siteTitle": "Tarkeswor Dentist",
+    "siteDescription": "Professional Dental Care Services",
+    "phoneNumber": "+977-1-4123456",
+    "email": "info@tarkeswordentist.com",
+    "address": "Tarkeswor, Kathmandu, Nepal"
+  },
+  "banners": [],
+  "services": [],
+  "features": [],
+  "solutions": {
+    "meta": {
+      "title": "Solutions to Your Dental Problems",
+      "subtitle": "SOLUTIONS TO YOUR DENTAL PROBLEMS",
+      "description": "We provide comprehensive solutions for all your dental problems",
+      "videoUrl": "",
+      "imageUrl": ""
+    },
+    "items": []
+  },
+  "gallery": [],
+  "doctors": [],
+  "reviews": [],
+  "blog": [],
+  "bookings": []
+}
