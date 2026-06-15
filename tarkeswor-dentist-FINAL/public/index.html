@@ -362,16 +362,34 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Remove spinner immediately since we have static content loaded
+        // Aggressively remove spinners and show all content immediately
         document.addEventListener('DOMContentLoaded', function() {
+            // Remove main spinner overlay
             const spinner = document.getElementById('spinner');
             if (spinner) {
                 spinner.remove();
             }
-            // Hide any remaining loading spinners in grids
+            
+            // Hide ALL loading spinners after a short delay
             setTimeout(() => {
-                document.querySelectorAll('.spinner-border').forEach(el => {
-                    el.closest('.col-12')?.style.display = 'none';
+                document.querySelectorAll('.spinner-border, .spinner-grow').forEach(el => {
+                    // Hide the spinner itself
+                    el.style.display = 'none';
+                    // Also hide parent containers that only contain spinners
+                    const parent = el.closest('.col-12, .py-5');
+                    if (parent) {
+                        parent.style.display = 'none';
+                    }
+                });
+            }, 50);
+            
+            // Force content to display
+            setTimeout(() => {
+                ['#services-grid', '#features-grid', '#doctors-grid', '#about-section'].forEach(id => {
+                    const el = document.querySelector(id);
+                    if (el) {
+                        el.style.display = '';
+                    }
                 });
             }, 100);
         });
@@ -380,7 +398,6 @@
         const originalFetch = window.fetch;
         window.fetch = function(...args) {
             if (args[0].includes('/api/public')) {
-                // Return empty response for API calls instead of failing
                 return Promise.resolve(new Response('{}', { status: 200 }));
             }
             return originalFetch.apply(this, args);
