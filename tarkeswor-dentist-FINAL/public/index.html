@@ -362,19 +362,8 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Remove spinner immediately since we have static content loaded
-        document.addEventListener('DOMContentLoaded', function() {
-            const spinner = document.getElementById('spinner');
-            if (spinner) {
-                spinner.remove();
-            }
-            // Hide any remaining loading spinners in grids
-            setTimeout(() => {
-                document.querySelectorAll('.spinner-border').forEach(el => {
-                    el.closest('.col-12')?.style.display = 'none';
-                });
-            }, 100);
-        });
+        // Initialize spinner tracking
+        window._contentLoaded = false;
         
         // Intercept API calls to prevent errors
         const originalFetch = window.fetch;

@@ -29,8 +29,9 @@ a.fn.owlCarousel.Constructor.Plugins.Animate=e}(window.Zepto||window.jQuery,wind
         window._loadingTasks--;
         if (window._loadingTasks <= 0 && !window._spinnerHidden) {
             window._spinnerHidden = true;
-            if ($('#spinner').length > 0) {
-                $('#spinner').removeClass('show');
+            const spinner = document.getElementById('spinner');
+            if (spinner) {
+                spinner.classList.remove('show');
             }
         }
     }
@@ -606,17 +607,6 @@ function initBookingForm() {
 
 // Init all on page load
 document.addEventListener('DOMContentLoaded', async () => {
-  await applySettings();
-  await Promise.all([
-    loadBanner(),
-    loadAbout(),
-    loadServices(),
-    loadFeatures(),
-    loadSolutions(),
-    loadDoctors(),
-
-// Init all on page load
-document.addEventListener('DOMContentLoaded', async () => {
   // Set a maximum timeout to hide spinner (fail-safe in case APIs are slow)
   setTimeout(decrementLoadingTasks, 5000);
   
@@ -645,4 +635,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     decrementLoadingTasks();
   }
 });
+
+// Simple fallback: ensure spinner is hidden after reasonable time
+setTimeout(() => {
+  const spinner = document.getElementById('spinner');
+  if (spinner && spinner.classList.contains('show')) {
+    spinner.classList.remove('show');
+  }
+}, 4000);
 
