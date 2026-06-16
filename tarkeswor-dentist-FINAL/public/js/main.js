@@ -17,15 +17,25 @@ a.fn.owlCarousel.Constructor.Plugins.Animate=e}(window.Zepto||window.jQuery,wind
 (function ($) {
     "use strict";
 
-    // Spinner
-    var spinner = function () {
-        setTimeout(function () {
-            if ($('#spinner').length > 0) {
-                $('#spinner').removeClass('show');
+    // Spinner - will be removed once all content is loaded
+    window._loadingTasks = 0;
+    window._spinnerHidden = false;
+    
+    function incrementLoadingTasks() {
+        window._loadingTasks++;
+    }
+    
+    function decrementLoadingTasks() {
+        window._loadingTasks--;
+        if (window._loadingTasks <= 0 && !window._spinnerHidden) {
+            window._spinnerHidden = true;
+            const spinner = document.getElementById('spinner');
+            if (spinner) {
+                spinner.classList.remove('show');
             }
-        }, 1);
-    };
-    spinner(0);
+        }
+    }
+    
     
     
     // Initiate the wowjs
@@ -597,17 +607,40 @@ function initBookingForm() {
 
 // Init all on page load
 document.addEventListener('DOMContentLoaded', async () => {
-  await applySettings();
-  await Promise.all([
-    loadBanner(),
-    loadAbout(),
-    loadServices(),
-    loadFeatures(),
-    loadSolutions(),
-    loadDoctors(),
-    loadReviews(),
-    loadGallery(),
-    loadBlog(),
-  ]);
-  initBookingForm();
+  // Set a maximum timeout to hide spinner (fail-safe in case APIs are slow)
+  setTimeout(decrementLoadingTasks, 5000);
+  
+  try {
+    incrementLoadingTasks();
+    await applySettings();
+    decrementLoadingTasks();
+    
+    incrementLoadingTasks();
+    await Promise.all([
+      loadBanner(),
+      loadAbout(),
+      loadServices(),
+      loadFeatures(),
+      loadSolutions(),
+      loadDoctors(),
+      loadReviews(),
+      loadGallery(),
+      loadBlog(),
+    ]);
+    decrementLoadingTasks();
+    
+    initBookingForm();
+  } catch (error) {
+    console.error('[v0] Error loading page content:', error);
+    decrementLoadingTasks();
+  }
 });
+
+// Simple fallback: ensure spinner is hidden after reasonable time
+setTimeout(() => {
+  const spinner = document.getElementById('spinner');
+  if (spinner && spinner.classList.contains('show')) {
+    spinner.classList.remove('show');
+  }
+}, 4000);
+
